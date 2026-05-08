@@ -3,32 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rodyna Lamrini ✿ Lifestyle &amp; Fashion</title>
+<title>Rodyna Lamrini ✿ Lifestyle &amp; Modest Fashion</title>
+<meta name="description" content="Rodyna Lamrini — modest fashion, lifestyle en kleine momenten. Marokkaans Amazigh, matcha lover en jouw daily inspo." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
 <style>
-  /* ============================================
-     Rodyna Lamrini — clean, responsive, no bugs
-     ============================================ */
+  /* =====================================================
+     Rodyna Lamrini — Lifestyle & Modest Fashion
+     ===================================================== */
 
-  *,
-  *::before,
-  *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 
   :root {
-    --bg:       #fff9f4;
-    --bg-soft:  #fff0f5;
-    --pink-50:  #fff5f9;
-    --pink-100: #ffe5ec;
-    --pink-200: #ffd1dc;
-    --pink-300: #ffafcc;
-    --rose:     #d8607f;
-    --line:     #f5d8dd;
-    --ink:      #5a3242;
-    --ink-soft: #8a6076;
-    --shadow:   0 14px 30px -16px rgba(216, 96, 127, .25);
-    --shadow-sm:0 4px 12px -6px rgba(216, 96, 127, .25);
+    --bg:        #fff9f4;
+    --bg-soft:   #fff0f5;
+    --bg-warm:   #fdf3ec;
+    --pink-50:   #fff5f9;
+    --pink-100:  #ffe5ec;
+    --pink-200:  #ffd1dc;
+    --pink-300:  #ffafcc;
+    --rose:      #d8607f;
+    --rose-dk:   #b54866;
+    --line:      #f5d8dd;
+    --ink:       #5a3242;
+    --ink-soft:  #8a6076;
+    --gold:      #d4a373;
+    --shadow:    0 14px 30px -16px rgba(216, 96, 127, .25);
+    --shadow-sm: 0 4px 12px -6px rgba(216, 96, 127, .25);
+    --shadow-lg: 0 28px 60px -25px rgba(216, 96, 127, .4);
+    --max:       1140px;
   }
 
   html, body { overflow-x: hidden; }
@@ -39,16 +43,22 @@
     font-family: 'Poppins', system-ui, sans-serif;
     color: var(--ink);
     background:
-      radial-gradient(ellipse at top left,    #fff0f5 0%, transparent 55%),
-      radial-gradient(ellipse at bottom right,#ffe5ec 0%, transparent 55%),
+      radial-gradient(ellipse 50% 35% at 8% 5%,   #fff0f5 0%, transparent 70%),
+      radial-gradient(ellipse 45% 30% at 92% 12%, #ece1f0 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 95% 55%, #ffe5ec 0%, transparent 70%),
+      radial-gradient(ellipse 45% 30% at 5% 55%,  #fdeede 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 30% 95%, #e2f0e8 0%, transparent 70%),
+      radial-gradient(ellipse 45% 28% at 80% 92%, #fef6dc 0%, transparent 70%),
+      radial-gradient(ellipse 40% 25% at 50% 50%, #ffffff 0%, transparent 70%),
       var(--bg);
+    background-attachment: fixed;
     line-height: 1.65;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.2; color: var(--ink); }
-  .script { font-family: 'Dancing Script', cursive; color: var(--rose); }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.2; color: var(--ink); }
+  .script { font-family: 'Dancing Script', cursive; color: var(--rose); font-weight: 700; }
   a { color: inherit; text-decoration: none; }
   button { font-family: inherit; cursor: pointer; }
 
@@ -57,20 +67,48 @@
     color: var(--rose);
     font-size: 1.2rem;
     margin-bottom: .4rem;
+    font-weight: 600;
+  }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(.96);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal-scale.in-view { opacity: 1; transform: scale(1); }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-8px); }
+  }
+  @keyframes pulse-soft {
+    0%,100% { transform: scale(1); }
+    50%     { transform: scale(1.04); }
   }
 
-  /* NAV */
+  /* ── NAV ── */
   .nav {
     position: sticky;
     top: 0;
     z-index: 50;
     background: rgba(255, 249, 244, .92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
   .nav-inner {
-    max-width: 1140px;
+    max-width: var(--max);
     margin: 0 auto;
     padding: 1rem 1.5rem;
     display: flex;
@@ -87,34 +125,40 @@
     color: var(--rose);
     white-space: nowrap;
   }
-  .nav-links {
-    display: flex;
-    gap: 1.4rem;
-    flex-wrap: wrap;
-  }
+  .nav-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
   .nav-links a {
-    font-size: .88rem;
+    font-size: .85rem;
     color: var(--ink-soft);
     transition: color .2s;
   }
   .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--pink-300), var(--rose));
+    color: white !important;
+    padding: .55rem 1.1rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
 
-  /* BUTTONS */
+  /* ── BUTTONS ── */
   .btn {
     display: inline-block;
-    padding: .8rem 1.6rem;
+    padding: .85rem 1.7rem;
     border-radius: 999px;
     font-size: .88rem;
     font-weight: 500;
     border: 1.5px solid transparent;
-    transition: all .2s;
+    transition: all .25s;
   }
   .btn-primary {
     background: linear-gradient(135deg, var(--pink-300), var(--rose));
     color: white;
     box-shadow: var(--shadow-sm);
   }
-  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   .btn-ghost {
     background: white;
     color: var(--rose);
@@ -122,35 +166,20 @@
   }
   .btn-ghost:hover { background: var(--pink-50); }
 
-  /* HERO */
+  /* ── HERO ── */
   .hero {
-    max-width: 1140px;
+    max-width: var(--max);
     margin: 0 auto;
-    padding: 3.5rem 1.5rem 4.5rem;
+    padding: 4rem 1.5rem 5rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
     align-items: center;
   }
-  .hero h1 {
-    font-size: clamp(2rem, 4.2vw, 3.2rem);
-    margin-bottom: 1rem;
-  }
-  .hero h1 .script {
-    font-size: 1.1em;
-    font-weight: 700;
-  }
-  .hero p.lede {
-    color: var(--ink-soft);
-    margin-bottom: 1.6rem;
-    max-width: 460px;
-  }
-  .hero-cta {
-    display: flex;
-    gap: .8rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.8rem;
-  }
+  .hero h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); margin-bottom: 1rem; }
+  .hero h1 .script { font-size: 1.1em; display: inline-block; }
+  .hero p.lede { color: var(--ink-soft); margin-bottom: 1.6rem; max-width: 460px; }
+  .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
   .meta {
     display: flex;
     gap: 1.6rem;
@@ -165,37 +194,49 @@
     color: var(--rose);
   }
   .meta span { font-size: .72rem; color: var(--ink-soft); }
-
   .hero-photo {
     aspect-ratio: 4 / 5;
     width: 100%;
     max-width: 420px;
     margin: 0 auto;
     background: linear-gradient(135deg, var(--pink-100), var(--pink-200));
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    animation: float 6s ease-in-out infinite;
   }
   .hero-photo img {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     object-fit: cover;
     object-position: center 30%;
   }
+  .hero-badge {
+    position: absolute;
+    bottom: 18px; left: 18px;
+    background: white;
+    color: var(--rose);
+    padding: .5rem .9rem;
+    border-radius: 999px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+  }
 
-  /* TICKER (flat, stable) */
+  /* ── TICKER ── */
   .ticker {
     background: linear-gradient(90deg, var(--pink-300), var(--rose), var(--pink-300));
     color: white;
     overflow: hidden;
-    padding: .8rem 0;
+    padding: .85rem 0;
   }
   .ticker-track {
     display: flex;
     gap: 3rem;
     white-space: nowrap;
     width: max-content;
-    animation: slide 30s linear infinite;
+    animation: slide 32s linear infinite;
     font-family: 'Dancing Script', cursive;
     font-size: 1.2rem;
     font-weight: 700;
@@ -206,24 +247,59 @@
     to   { transform: translateX(-50%); }
   }
 
-  /* SECTIONS */
-  section { padding: 4rem 0; }
+  /* ── SECTION GENERIC ── */
+  section { padding: 4.5rem 0; }
   .head {
-    max-width: 600px;
-    margin: 0 auto 2.5rem;
+    max-width: 640px;
+    margin: 0 auto 3rem;
     text-align: center;
     padding: 0 1.5rem;
   }
-  .head h2 {
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
-    margin: .3rem 0 .6rem;
-  }
+  .head h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: .3rem 0 .7rem; }
   .head p { color: var(--ink-soft); }
 
-  /* ABOUT */
+  /* ── USPs ── */
+  .usps {
+    background: linear-gradient(180deg, transparent, var(--bg-warm) 50%, transparent);
+  }
+  .usp-grid {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.4rem;
+  }
+  .usp {
+    background: white;
+    padding: 1.8rem 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .usp:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .usp-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+  }
+  .usp.peach .usp-icon { background: linear-gradient(135deg, #fdeede, #f5c8a8); color: #b56a36; }
+  .usp.lavender .usp-icon { background: linear-gradient(135deg, #ece1f0, #d8c5e2); color: #8b6cb1; }
+  .usp.mint .usp-icon { background: linear-gradient(135deg, #e2f0e8, #b8d4c4); color: #5c8a72; }
+  .usp h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+  .usp p { color: var(--ink-soft); font-size: .9rem; }
+  .usp-grid { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 720px) { .usp-grid { grid-template-columns: 1fr; max-width: 360px; margin-left: auto; margin-right: auto; } }
+
+  /* ── ABOUT ── */
   .about { background: linear-gradient(180deg, transparent, var(--bg-soft) 50%, transparent); }
   .about-inner {
-    max-width: 1140px;
+    max-width: var(--max);
     margin: 0 auto;
     padding: 0 1.5rem;
     display: grid;
@@ -233,30 +309,24 @@
   }
   .about-photo {
     width: 100%;
-    max-width: 300px;
+    max-width: 320px;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
     border-radius: 50%;
     border: 8px solid white;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-lg);
     background: linear-gradient(135deg, var(--pink-200), var(--pink-300));
     overflow: hidden;
+    transition: transform .4s;
   }
+  .about-photo:hover { transform: rotate(2deg) scale(1.02); }
   .about-photo img {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     object-fit: cover;
     object-position: 75% 40%;
   }
-  .about-text h2 {
-    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-    margin-bottom: .9rem;
-  }
-  .about-text p {
-    color: var(--ink-soft);
-    margin-bottom: .7rem;
-    max-width: 540px;
-  }
+  .about-text h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: .9rem; }
+  .about-text p { color: var(--ink-soft); margin-bottom: .7rem; max-width: 540px; }
   .tags {
     list-style: none;
     display: flex;
@@ -272,24 +342,54 @@
     color: var(--rose);
     border: 1px solid var(--pink-100);
     box-shadow: var(--shadow-sm);
+    transition: transform .2s;
   }
+  .tags li:hover { transform: translateY(-2px); }
 
-  /* ROOTS */
-  .roots {
-    text-align: center;
-    background: var(--bg);
+  /* ── STYLE GUIDE ── */
+  .style-guide {
+    background: linear-gradient(180deg, transparent, var(--bg-warm) 60%, transparent);
   }
-  .roots-inner {
-    max-width: 600px;
+  .style-grid {
+    max-width: var(--max);
     margin: 0 auto;
     padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
   }
+  .style-card {
+    background: white;
+    padding: 1.8rem 1.6rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .style-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .style-card .num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 3rem;
+    color: var(--pink-200);
+    line-height: 1;
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-weight: 700;
+  }
+  .style-card h3 { font-size: 1.1rem; margin-bottom: .5rem; max-width: 80%; }
+  .style-card p { color: var(--ink-soft); font-size: .88rem; }
+
+  /* ── ROOTS ── */
+  .roots { text-align: center; background: var(--bg); }
+  .roots-inner { max-width: 600px; margin: 0 auto; padding: 0 1.5rem; }
   .yaz {
     font-family: 'Playfair Display', serif;
     font-size: 2.2rem;
     color: var(--rose);
-    width: 72px;
-    height: 72px;
+    width: 78px; height: 78px;
     margin: 0 auto 1rem;
     border: 2px solid var(--pink-200);
     border-radius: 50%;
@@ -297,6 +397,7 @@
     place-items: center;
     background: white;
     box-shadow: var(--shadow-sm);
+    animation: pulse-soft 3.5s ease-in-out infinite;
   }
   .roots h2 { font-size: clamp(1.6rem, 2.8vw, 2rem); margin: .3rem 0 .8rem; }
   .roots p { color: var(--ink-soft); margin-bottom: .7rem; }
@@ -313,19 +414,15 @@
   .flag .g { background: #6c9d6a; }
   .flag .y { background: #f0d56b; }
   .flag .z {
-    background: #c0392b;
-    color: white;
-    width: auto;
-    padding: 0 7px;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: .78rem;
+    background: #c0392b; color: white;
+    width: auto; padding: 0 7px;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: .78rem;
   }
 
-  /* GRID (wardrobe / favorites / diary) */
+  /* ── GRID (wardrobe / diary / fav) ── */
   .grid {
-    max-width: 1140px;
+    max-width: var(--max);
     margin: 0 auto;
     padding: 0 1.5rem;
     display: grid;
@@ -335,26 +432,26 @@
   .grid.diary    { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 1000px; }
   .grid.fav      { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 1000px; }
 
-  /* WARDROBE CARD */
+  /* ── WARDROBE CARD ── */
   .card {
     background: white;
     border-radius: 14px;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    transition: transform .2s, box-shadow .2s;
+    transition: transform .25s, box-shadow .25s;
   }
-  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .card-photo {
     aspect-ratio: 4 / 5;
     background: linear-gradient(135deg, var(--pink-100), var(--pink-200));
     overflow: hidden;
   }
   .card-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    transition: transform .5s;
   }
+  .card:hover .card-photo img { transform: scale(1.05); }
   .card-body { padding: 1rem 1.1rem 1.2rem; }
   .tag {
     display: inline-block;
@@ -371,7 +468,7 @@
   .card h3 { font-size: 1.05rem; margin-bottom: .3rem; }
   .card p { color: var(--ink-soft); font-size: .82rem; }
 
-  /* DIARY */
+  /* ── DIARY ── */
   .diary { background: linear-gradient(180deg, transparent, var(--bg-soft) 50%, transparent); }
   .entry {
     background: white;
@@ -379,7 +476,9 @@
     border-radius: 14px;
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
+    transition: transform .25s;
   }
+  .entry:hover { transform: translateY(-3px); }
   .entry .date {
     font-family: 'Dancing Script', cursive;
     color: var(--rose);
@@ -389,15 +488,140 @@
   .entry h3 { font-size: 1.05rem; margin-bottom: .5rem; }
   .entry p { color: var(--ink-soft); font-size: .85rem; }
 
-  /* FAVORITES */
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: linear-gradient(135deg, var(--bg-soft), var(--bg));
+  }
+  .test-grid {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .testi {
+    background: white;
+    padding: 1.8rem 1.6rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .testi::before {
+    content: '“';
+    position: absolute;
+    top: -10px; left: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--pink-200);
+    line-height: 1;
+  }
+  .testi p {
+    color: var(--ink);
+    font-size: .92rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    margin-top: .8rem;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+  }
+  .testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-200), var(--pink-300));
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+  .testi-name strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: .95rem;
+    color: var(--ink);
+  }
+  .testi-name small { color: var(--ink-soft); font-size: .75rem; }
+
+  /* ── FAQ ── */
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+  }
+  .faq-item {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow .25s;
+  }
+  .faq-item.open { box-shadow: var(--shadow); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 1.1rem 1.3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .faq-q:hover { color: var(--rose); }
+  .faq-q .plus {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--pink-100);
+    color: var(--rose);
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: transform .3s, background .3s;
+  }
+  .faq-item.open .faq-q .plus {
+    transform: rotate(45deg);
+    background: var(--rose);
+    color: white;
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+  }
+  .faq-a-inner {
+    padding: 0 1.3rem 1.2rem;
+    color: var(--ink-soft);
+    font-size: .9rem;
+  }
+  .faq-item.open .faq-a { max-height: 220px; }
+
+  /* ── FAVORITES ── */
   .fav {
     background: white;
     padding: 1.3rem 1.2rem;
     border-radius: 14px;
     border: 1px solid var(--line);
-    transition: transform .2s;
+    transition: transform .25s, box-shadow .25s;
   }
-  .fav:hover { transform: translateY(-3px); }
+  .fav:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .fav-num {
     font-family: 'Playfair Display', serif;
     font-style: italic;
@@ -410,39 +634,87 @@
   .fav h3 { font-size: 1rem; margin-bottom: .25rem; }
   .fav p { color: var(--ink-soft); font-size: .8rem; }
 
-  /* QUOTE */
-  .quote {
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: linear-gradient(135deg, var(--pink-200), var(--rose));
+    color: white;
     text-align: center;
     padding: 4rem 1.5rem;
+    position: relative;
+    overflow: hidden;
   }
+  .newsletter::before, .newsletter::after {
+    content: '✿';
+    position: absolute;
+    font-size: 8rem;
+    color: rgba(255,255,255,.12);
+    pointer-events: none;
+  }
+  .newsletter::before { top: 10px; left: 30px; transform: rotate(-15deg); }
+  .newsletter::after  { bottom: 10px; right: 30px; transform: rotate(15deg); }
+  .newsletter-inner { max-width: 540px; margin: 0 auto; position: relative; z-index: 1; }
+  .newsletter h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    color: white;
+    margin-bottom: .8rem;
+  }
+  .newsletter p { opacity: .92; margin-bottom: 1.6rem; }
+  .newsletter form {
+    display: flex;
+    gap: .5rem;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .newsletter input {
+    flex: 1;
+    border: none;
+    border-radius: 999px;
+    padding: .85rem 1.1rem;
+    font-family: inherit;
+    font-size: .9rem;
+    color: var(--ink);
+    background: white;
+    min-width: 0;
+  }
+  .newsletter button {
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: .85rem 1.5rem;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: transform .15s;
+  }
+  .newsletter button:hover { transform: translateY(-1px); }
+
+  /* ── QUOTE ── */
+  .quote { text-align: center; padding: 4rem 1.5rem; }
   .quote .big {
     font-family: 'Playfair Display', serif;
     font-style: italic;
-    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-    max-width: 680px;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    max-width: 700px;
     margin: 0 auto .6rem;
     line-height: 1.5;
   }
-  .quote .by {
-    font-family: 'Dancing Script', cursive;
-    color: var(--rose);
-    font-size: 1rem;
-  }
+  .quote .by { font-family: 'Dancing Script', cursive; color: var(--rose); font-size: 1rem; }
 
-  /* CONTACT */
+  /* ── CONTACT ── */
   .contact { padding: 4rem 1.5rem 5rem; }
   .contact-card {
-    max-width: 520px;
+    max-width: 540px;
     margin: 0 auto;
     background: white;
-    padding: 2rem 1.7rem;
+    padding: 2.2rem 1.8rem;
     border-radius: 18px;
     box-shadow: var(--shadow);
     text-align: center;
     border: 1px solid var(--line);
   }
   .contact-card h2 {
-    font-size: clamp(1.4rem, 2.6vw, 1.7rem);
+    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
     margin: .3rem 0 .6rem;
   }
   .contact-card > p { color: var(--ink-soft); margin-bottom: 1.4rem; font-size: .9rem; }
@@ -455,35 +727,114 @@
     background: var(--pink-50);
     border: 1px solid var(--pink-100);
     border-radius: 10px;
-    padding: .75rem .9rem;
+    padding: .8rem .95rem;
     color: var(--ink);
     resize: vertical;
     width: 100%;
   }
-  .contact-card input:focus,
-  .contact-card textarea:focus {
+  .contact-card input:focus, .contact-card textarea:focus {
     outline: none;
     border-color: var(--pink-300);
     background: white;
   }
   .contact-card form button { align-self: center; margin-top: .3rem; }
-  .socials { margin-top: 1.2rem; font-size: .82rem; color: var(--ink-soft); }
+  .socials { margin-top: 1.4rem; font-size: .82rem; color: var(--ink-soft); }
   .socials a { color: var(--rose); margin: 0 .3rem; }
   .socials span { color: var(--pink-200); }
 
-  /* FOOTER */
+  /* ── FOOTER ── */
   footer {
     text-align: center;
-    padding: 1.6rem 1rem;
-    font-size: .76rem;
+    padding: 1.8rem 1rem;
+    font-size: .78rem;
     color: var(--ink-soft);
     border-top: 1px solid var(--line);
   }
 
-  /* PHOTO PLACEHOLDER */
+  /* ── EXAM SCHEDULE ── */
+  .exam {
+    background: linear-gradient(135deg, var(--bg-warm), var(--bg-soft));
+  }
+  .exam-list {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+  }
+  .exam-row {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.2rem;
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .exam-row:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+  .exam-row.done {
+    opacity: .55;
+    background: var(--pink-50);
+  }
+  .exam-row.done .exam-subject { text-decoration: line-through; }
+  .exam-date {
+    text-align: center;
+    border-right: 1px dashed var(--pink-200);
+    padding-right: .8rem;
+  }
+  .exam-date .day {
+    font-family: 'Dancing Script', cursive;
+    font-size: .85rem;
+    color: var(--ink-soft);
+    text-transform: lowercase;
+  }
+  .exam-date .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--rose);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .exam-date .month {
+    font-size: .7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+  }
+  .exam-subject {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .exam-time {
+    font-size: .8rem;
+    color: var(--ink-soft);
+    background: var(--pink-50);
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1px solid var(--pink-100);
+    white-space: nowrap;
+  }
+  .exam-status {
+    text-align: center;
+    margin-top: 2rem;
+    font-family: 'Dancing Script', cursive;
+    color: var(--rose);
+    font-size: 1.2rem;
+  }
+  @media (max-width: 540px) {
+    .exam-row { grid-template-columns: 60px 1fr; gap: .8rem; }
+    .exam-time { grid-column: 2; justify-self: start; font-size: .72rem; }
+    .exam-subject { font-size: .95rem; }
+  }
+
+  /* ── PHOTO PLACEHOLDER ── */
   .placeholder {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -493,9 +844,9 @@
     background: linear-gradient(135deg, var(--pink-200), var(--pink-300));
   }
 
-  /* ============================================
-     STICKY CHATBOT — bottom right
-     ============================================ */
+  /* =====================================================
+     CHATBOT
+     ===================================================== */
   .chat-fab {
     position: fixed;
     right: 18px;
@@ -515,11 +866,12 @@
     font-size: .9rem;
     font-weight: 500;
     transition: transform .2s, box-shadow .2s;
+    animation: pulse-soft 2.4s ease-in-out infinite;
   }
-  .chat-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(216, 96, 127, .65); }
+  .chat-fab:hover { transform: translateY(-2px); }
+  .chat-fab.open { animation: none; }
   .chat-fab .icon {
-    width: 38px;
-    height: 38px;
+    width: 38px; height: 38px;
     border-radius: 50%;
     background: rgba(255, 255, 255, .25);
     display: grid;
@@ -534,9 +886,9 @@
     right: 18px;
     bottom: 86px;
     z-index: 99;
-    width: 340px;
+    width: 360px;
     max-width: calc(100vw - 24px);
-    height: 480px;
+    height: 540px;
     max-height: calc(100vh - 130px);
     background: white;
     border-radius: 16px;
@@ -551,11 +903,7 @@
     pointer-events: none;
     transition: all .22s ease;
   }
-  .chat-window.open {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .chat-window.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
   .chat-head {
     background: linear-gradient(135deg, var(--pink-300), var(--rose));
     color: white;
@@ -565,8 +913,7 @@
     gap: .7rem;
   }
   .chat-avatar {
-    width: 36px;
-    height: 36px;
+    width: 36px; height: 36px;
     border-radius: 50%;
     background-image: url('img/photo4.jpg');
     background-size: cover;
@@ -579,10 +926,8 @@
   .chat-avatar::after {
     content: '';
     position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 9px;
-    height: 9px;
+    bottom: -1px; right: -1px;
+    width: 9px; height: 9px;
     background: #6cda9a;
     border-radius: 50%;
     border: 2px solid white;
@@ -599,8 +944,7 @@
     background: rgba(255, 255, 255, .22);
     border: none;
     color: white;
-    width: 26px;
-    height: 26px;
+    width: 26px; height: 26px;
     border-radius: 50%;
     font-size: .8rem;
     display: grid;
@@ -628,7 +972,7 @@
   .chat-msg {
     padding: .55rem .85rem;
     font-size: .86rem;
-    line-height: 1.4;
+    line-height: 1.45;
     word-wrap: break-word;
   }
   .chat-row.bot .chat-msg {
@@ -637,11 +981,16 @@
     border-radius: 14px 14px 14px 4px;
     border: 1px solid var(--line);
   }
+  .chat-row.me .chat-msg {
+    background: linear-gradient(135deg, var(--pink-300), var(--rose));
+    color: white;
+    border-radius: 14px 14px 4px 14px;
+  }
   .chat-msg a.wa-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 6px;
+    margin-top: 8px;
     background: #25d366;
     color: white;
     padding: .45rem .8rem;
@@ -653,11 +1002,6 @@
   }
   .chat-msg a.wa-btn:hover { background: #1fb958; transform: translateY(-1px); }
   .chat-msg a.wa-btn svg { width: 14px; height: 14px; }
-  .chat-row.me .chat-msg {
-    background: linear-gradient(135deg, var(--pink-300), var(--rose));
-    color: white;
-    border-radius: 14px 14px 4px 14px;
-  }
   .chat-typing {
     align-self: flex-start;
     background: white;
@@ -696,6 +1040,7 @@
     color: var(--rose);
     white-space: nowrap;
     flex-shrink: 0;
+    transition: all .15s;
   }
   .chat-quick button:hover {
     background: linear-gradient(135deg, var(--pink-300), var(--rose));
@@ -726,58 +1071,38 @@
     background: linear-gradient(135deg, var(--pink-300), var(--rose));
     color: white;
     border: none;
-    width: 34px;
-    height: 34px;
+    width: 34px; height: 34px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
+    display: grid; place-items: center;
     flex-shrink: 0;
+    transition: transform .15s;
   }
+  .chat-input .send:hover { transform: scale(1.06); }
 
-  /* ============================================
+  /* =====================================================
      RESPONSIVE
-     ============================================ */
+     ===================================================== */
   @media (max-width: 880px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding: 2.5rem 1.5rem 3rem;
-    }
-    .about-inner {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem 3rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 2rem; }
     .about-text { text-align: center; }
     .about-text p { margin-left: auto; margin-right: auto; }
     .tags { justify-content: center; }
     .nav-links { display: none; }
     section { padding: 3rem 0; }
   }
-
   @media (max-width: 540px) {
     body { font-size: 14px; }
     .hero { padding: 2rem 1rem 2.5rem; }
     .meta { gap: 1rem; }
-    .grid, .head, .about-inner, .roots-inner { padding-left: 1rem; padding-right: 1rem; }
+    .grid, .head, .about-inner, .roots-inner, .usp-grid, .style-grid, .test-grid, .faq-list { padding-left: 1rem; padding-right: 1rem; }
     .form-row { grid-template-columns: 1fr; }
     .nav-inner { padding: .8rem 1rem; }
     .logo { font-size: 1.2rem; }
-
-    .chat-fab {
-      right: 12px;
-      bottom: 12px;
-      height: 50px;
-      padding: 0 16px 0 6px;
-      font-size: .82rem;
-    }
+    .newsletter form { flex-direction: column; }
+    .chat-fab { right: 12px; bottom: 12px; height: 50px; padding: 0 16px 0 6px; font-size: .82rem; }
     .chat-fab .icon { width: 36px; height: 36px; }
-    .chat-window {
-      right: 12px;
-      bottom: 76px;
-      width: calc(100vw - 24px);
-      height: calc(100vh - 110px);
-      max-height: 540px;
-    }
+    .chat-window { right: 12px; bottom: 76px; width: calc(100vw - 24px); height: calc(100vh - 110px); max-height: 580px; }
   }
 </style>
 </head>
@@ -788,28 +1113,29 @@
   <div class="nav-inner">
     <a href="#top" class="logo">Rodyna ✿</a>
     <nav class="nav-links">
-      <a href="#about">Over mij</a>
-      <a href="#roots">Roots ⵣ</a>
+      <a href="#about">Over</a>
+      <a href="#why">Waarom Rodyna</a>
       <a href="#wardrobe">Wardrobe</a>
-      <a href="#diary">Diary</a>
-      <a href="#favorites">Favorites</a>
-      <a href="#contact">Contact</a>
+      <a href="#exams">Examens</a>
+      <a href="#guide">Style guide</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <a href="#contact" class="nav-cta">Say hi ♡</a>
   </div>
 </header>
 
 <!-- HERO -->
 <section id="top" class="hero">
-  <div>
+  <div class="reveal">
     <p class="eyebrow">lifestyle &amp; modest fashion</p>
     <h1>Hi, ik ben <span class="script">Rodyna</span></h1>
     <p class="lede">
-      Welkom in mijn kleine zachte hoekje van het internet. Ik schrijf over mode, lifestyle
-      en kleine momenten. Cream tinten, mocha hijabs en altijd matcha met havermelk en aardbei.
+      Welkom in mijn kleine zachte hoekje van het internet. Ik schrijf over modest fashion,
+      lifestyle en kleine momenten. Cream tinten, mocha hijabs en altijd matcha met havermelk en aardbei.
     </p>
     <div class="hero-cta">
       <a href="#wardrobe" class="btn btn-primary">Bekijk mijn outfits</a>
-      <a href="#diary" class="btn btn-ghost">Lees mijn diary</a>
+      <a href="#guide" class="btn btn-ghost">Style guide</a>
     </div>
     <div class="meta">
       <div><strong>17</strong><span>looks deze maand</span></div>
@@ -817,8 +1143,9 @@
       <div><strong>♡</strong><span>made with love</span></div>
     </div>
   </div>
-  <div class="hero-photo">
+  <div class="hero-photo reveal-scale reveal-delay-1">
     <img src="img/photo4.jpg" alt="Rodyna" onerror="this.replaceWith(makePh('✿'))" />
+    <span class="hero-badge">new ♡</span>
   </div>
 </section>
 
@@ -836,13 +1163,39 @@
   </div>
 </div>
 
+<!-- USPs / WHY -->
+<section id="why" class="usps">
+  <div class="head reveal">
+    <p class="eyebrow">waarom Rodyna</p>
+    <h2>Wat ik je beloof</h2>
+    <p>Geen filters, geen fake. Alleen echte outfits, eerlijke tips en een vleugje matcha.</p>
+  </div>
+  <div class="usp-grid">
+    <div class="usp peach reveal">
+      <div class="usp-icon">♡</div>
+      <h3>Lief meisje met dikke wangetjes</h3>
+      <p>Knijpbaar lief, altijd in voor een knuffel en een lach.</p>
+    </div>
+    <div class="usp lavender reveal reveal-delay-1">
+      <div class="usp-icon">✿</div>
+      <h3>Mooie billen</h3>
+      <p>Niet vergeten, ze heeft het ook. En ze weet het.</p>
+    </div>
+    <div class="usp mint reveal reveal-delay-2">
+      <div class="usp-icon">✦</div>
+      <h3>Pittige tante</h3>
+      <p>Eigen mening, droge humor en niet bang om te zeggen wat ze denkt.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about" class="about">
   <div class="about-inner">
-    <div class="about-photo">
+    <div class="about-photo reveal-scale">
       <img src="img/photo2.jpg" alt="Rodyna" onerror="this.replaceWith(makePh('♡'))" />
     </div>
-    <div class="about-text">
+    <div class="about-text reveal reveal-delay-1">
       <p class="eyebrow">a little about me</p>
       <h2>Een meisje met een hoofd vol zachte gedachten</h2>
       <p>
@@ -867,7 +1220,7 @@
 
 <!-- ROOTS -->
 <section id="roots" class="roots">
-  <div class="roots-inner">
+  <div class="roots-inner reveal">
     <div class="yaz">ⵣ</div>
     <p class="eyebrow">my roots</p>
     <h2>Marokkaans, Berbers, Amazigh</h2>
@@ -887,46 +1240,38 @@
 
 <!-- WARDROBE -->
 <section id="wardrobe">
-  <div class="head">
+  <div class="head reveal">
     <p class="eyebrow">mijn wardrobe</p>
     <h2>Outfits van de week</h2>
     <p>Een kleine peek in mijn kledingkast.</p>
   </div>
   <div class="grid wardrobe">
-    <article class="card">
-      <div class="card-photo">
-        <img src="img/photo1.jpg" alt="" onerror="this.replaceWith(makePh('✿'))" />
-      </div>
+    <article class="card reveal">
+      <div class="card-photo"><img src="img/photo1.jpg" alt="" onerror="this.replaceWith(makePh('✿'))" /></div>
       <div class="card-body">
         <span class="tag">classic</span>
         <h3>Black abaya</h3>
         <p>Lange zwarte abaya met een cream quilted bag.</p>
       </div>
     </article>
-    <article class="card">
-      <div class="card-photo">
-        <img src="img/photo3.jpg" alt="" onerror="this.replaceWith(makePh('♡'))" />
-      </div>
+    <article class="card reveal reveal-delay-1">
+      <div class="card-photo"><img src="img/photo3.jpg" alt="" onerror="this.replaceWith(makePh('♡'))" /></div>
       <div class="card-body">
         <span class="tag">soft</span>
         <h3>Beige sun dress</h3>
         <p>Lange beige jurk met witte blouse en een vintage tasje.</p>
       </div>
     </article>
-    <article class="card">
-      <div class="card-photo">
-        <img src="img/photo4.jpg" alt="" onerror="this.replaceWith(makePh('✦'))" />
-      </div>
+    <article class="card reveal reveal-delay-2">
+      <div class="card-photo"><img src="img/photo4.jpg" alt="" onerror="this.replaceWith(makePh('✦'))" /></div>
       <div class="card-body">
         <span class="tag">cozy</span>
         <h3>Cream &amp; mocha</h3>
         <p>Oversized cream hoodie met een warme mocha hijab.</p>
       </div>
     </article>
-    <article class="card">
-      <div class="card-photo">
-        <img src="img/photo2.jpg" alt="" onerror="this.replaceWith(makePh('♡'))" />
-      </div>
+    <article class="card reveal reveal-delay-3">
+      <div class="card-photo"><img src="img/photo2.jpg" alt="" onerror="this.replaceWith(makePh('♡'))" /></div>
       <div class="card-body">
         <span class="tag">cute</span>
         <h3>Pink hijab moment</h3>
@@ -936,24 +1281,131 @@
   </div>
 </section>
 
+<!-- EXAM SCHEDULE -->
+<section id="exams" class="exam">
+  <div class="head reveal">
+    <p class="eyebrow">eindexamens 2026</p>
+    <h2>Mijn examenrooster</h2>
+    <p>6 VWO eerste tijdvak. Duim mee voor me ♡</p>
+  </div>
+  <div class="exam-list">
+    <div class="exam-row done reveal">
+      <div class="exam-date">
+        <div class="day">vrij</div>
+        <div class="num">8</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Kunst (algemeen)</div>
+      <div class="exam-time">09:00 — 12:00</div>
+    </div>
+    <div class="exam-row done reveal reveal-delay-1">
+      <div class="exam-date">
+        <div class="day">ma</div>
+        <div class="num">11</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Geschiedenis</div>
+      <div class="exam-time">09:00 — 12:00</div>
+    </div>
+    <div class="exam-row reveal reveal-delay-2">
+      <div class="exam-date">
+        <div class="day">di</div>
+        <div class="num">12</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Nederlands</div>
+      <div class="exam-time">13:30 — 16:30</div>
+    </div>
+    <div class="exam-row reveal reveal-delay-3">
+      <div class="exam-date">
+        <div class="day">wo</div>
+        <div class="num">13</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Wiskunde A</div>
+      <div class="exam-time">13:30 — 16:30</div>
+    </div>
+    <div class="exam-row reveal">
+      <div class="exam-date">
+        <div class="day">wo</div>
+        <div class="num">20</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Maatschappijwetenschappen</div>
+      <div class="exam-time">09:00 — 12:00</div>
+    </div>
+    <div class="exam-row reveal reveal-delay-1">
+      <div class="exam-date">
+        <div class="day">wo</div>
+        <div class="num">20</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Engels</div>
+      <div class="exam-time">13:30 — 16:00</div>
+    </div>
+    <div class="exam-row reveal reveal-delay-2">
+      <div class="exam-date">
+        <div class="day">wo</div>
+        <div class="num">27</div>
+        <div class="month">mei</div>
+      </div>
+      <div class="exam-subject">Spaans</div>
+      <div class="exam-time">13:30 — 16:00</div>
+    </div>
+  </div>
+  <p class="exam-status reveal">2 down, 5 to go ♡ je kan dit Rodyna ✿</p>
+</section>
+
+<!-- STYLE GUIDE -->
+<section id="guide" class="style-guide">
+  <div class="head reveal">
+    <p class="eyebrow">style guide</p>
+    <h2>Hoe ik mijn outfits style</h2>
+    <p>Vier simpele regels die ik volg om elke outfit elegant en effortless te laten voelen.</p>
+  </div>
+  <div class="style-grid">
+    <div class="style-card reveal">
+      <span class="num">01</span>
+      <h3>Bouw rond één kleurfamilie</h3>
+      <p>Cream, beige en mocha samen. Of zwart met taupe. Eén familie houdt de look rustig en duur.</p>
+    </div>
+    <div class="style-card reveal reveal-delay-1">
+      <span class="num">02</span>
+      <h3>Investeer in basics</h3>
+      <p>Een goede abaya, een neutrale hijab en één tijdloze tas. Daar bouw je alles omheen.</p>
+    </div>
+    <div class="style-card reveal reveal-delay-2">
+      <span class="num">03</span>
+      <h3>Voeg goud toe</h3>
+      <p>Eén stapeltje ringetjes of gouden oorbelletjes maakt elke outfit instant rijker.</p>
+    </div>
+    <div class="style-card reveal reveal-delay-3">
+      <span class="num">04</span>
+      <h3>Comfort eerst</h3>
+      <p>Als ik me niet lekker voel in iets, draag ik het niet. Mooi voelt mooi.</p>
+    </div>
+  </div>
+</section>
+
 <!-- DIARY -->
 <section id="diary" class="diary">
-  <div class="head">
+  <div class="head reveal">
     <p class="eyebrow">diary entries</p>
     <h2>Uit mijn dagboek</h2>
+    <p>Kleine gedachtes en mooie momentjes.</p>
   </div>
   <div class="grid diary">
-    <article class="entry">
+    <article class="entry reveal">
       <p class="date">12 mei</p>
       <h3>Matcha ochtend</h3>
       <p>Vanochtend matcha met havermelk en aardbei gemaakt. Roze, groen en cream in één glas.</p>
     </article>
-    <article class="entry">
+    <article class="entry reveal reveal-delay-1">
       <p class="date">8 mei</p>
       <h3>Kledingkast opruimen</h3>
       <p>Ik heb mijn hele kast gesorteerd op kleur. Niets zo therapeutisch.</p>
     </article>
-    <article class="entry">
+    <article class="entry reveal reveal-delay-2">
       <p class="date">3 mei</p>
       <h3>Gouden uurtje</h3>
       <p>Soms maakt de zon zelf de mooiste outfits.</p>
@@ -961,31 +1413,111 @@
   </div>
 </section>
 
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="head reveal">
+    <p class="eyebrow">lieve woorden</p>
+    <h2>Wat anderen zeggen</h2>
+    <p>Berichten die mijn dag maken.</p>
+  </div>
+  <div class="test-grid">
+    <div class="testi reveal">
+      <p>Rodyna is gewoon zo lief. Ze heeft me geholpen om mijn modest stijl te vinden zonder mijn persoonlijkheid op te geven. Eindelijk voel ik me mij in mijn outfits.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">B</div>
+        <div class="testi-name"><strong>Buse</strong><small>beste vriendin</small></div>
+      </div>
+    </div>
+    <div class="testi reveal reveal-delay-1">
+      <p>Haar outfit advies is altijd op punt. Ze geeft me concrete combi's en denkt echt mee met wat bij mij past. Een echte stylist en gewoon de liefste.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div class="testi-name"><strong>Maryam</strong><small>vriendin sinds altijd</small></div>
+      </div>
+    </div>
+    <div class="testi reveal reveal-delay-2">
+      <p>Tijdens onze shifts bij Jumbo praat ze altijd over haar outfits en matcha. Maar ze is ook gewoon iemand die alles voor je doet. Onze winkel is leuker met haar erbij.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">J</div>
+        <div class="testi-name"><strong>Collega van Jumbo</strong><small>Jumbo team</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="head reveal">
+    <p class="eyebrow">veelgestelde vragen</p>
+    <h2>Vragen die ik vaak krijg</h2>
+    <p>Klik om het antwoord te zien.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <button class="faq-q">Doe je samenwerkingen met merken?<span class="plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Ja zeker, vooral met modest fashion en lifestyle merken. Stuur een berichtje via WhatsApp of het contactformulier en ik antwoord binnen een dagje terug.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1">
+      <button class="faq-q">Geef je persoonlijk outfit advies?<span class="plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Ja! Open de chat rechtsonderin en typ "outfit advies". Of stuur me direct een DM op Instagram. Voor speciale gelegenheden zoals verlovingen of bruiloften plan ik graag een uitgebreid advies in.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2">
+      <button class="faq-q">Waar koop je je hijabs?<span class="plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Mijn favorieten zijn van kleine modest brands die kwaliteit voorop zetten. Ik link ze altijd op mijn Instagram stories en in mijn diary entries.</div></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Hoe vaak post je nieuwe content?<span class="plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Ik post slow. Ongeveer drie tot vier outfits per week en een diary entry als ik echt iets te delen heb. Kwaliteit boven kwantiteit.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1">
+      <button class="faq-q">Wat is jouw favoriete matcha recept?<span class="plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Matcha met havermelk en verse aardbei puree. Ceremonial grade matcha, een halve tl in een beetje warm water kloppen, koude havermelk erbij en bovenin de aardbei. Pure liefde.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2">
+      <button class="faq-q">Stuur je een nieuwsbrief?<span class="plus">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Ja, één keer per maand een liefdesbrief met outfits, matcha gedachten en kleine momenten. Schrijf je hieronder in.</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- FAVORITES -->
 <section id="favorites">
-  <div class="head">
+  <div class="head reveal">
     <p class="eyebrow">current favorites</p>
     <h2>Lijstje van deze maand</h2>
   </div>
   <div class="grid fav">
-    <div class="fav"><span class="fav-num">01</span><h3>Matcha met havermelk en aardbei</h3><p>Mijn ochtendritueel.</p></div>
-    <div class="fav"><span class="fav-num">02</span><h3>Mocha hijab</h3><p>Past bij echt alles.</p></div>
-    <div class="fav"><span class="fav-num">03</span><h3>Quilted bags</h3><p>Cream, beige, zwart.</p></div>
-    <div class="fav"><span class="fav-num">04</span><h3>Gouden ringetjes</h3><p>Een stapeltje van drie.</p></div>
-    <div class="fav"><span class="fav-num">05</span><h3>Vanille kaarsen</h3><p>Mijn kamer ruikt als een bakkerij.</p></div>
-    <div class="fav"><span class="fav-num">06</span><h3>Argan olie</h3><p>Marokkaans goud.</p></div>
+    <div class="fav reveal"><span class="fav-num">01</span><h3>Matcha met havermelk en aardbei</h3><p>Mijn ochtendritueel.</p></div>
+    <div class="fav reveal reveal-delay-1"><span class="fav-num">02</span><h3>Mocha hijab</h3><p>Past bij echt alles.</p></div>
+    <div class="fav reveal reveal-delay-2"><span class="fav-num">03</span><h3>Quilted bags</h3><p>Cream, beige, zwart.</p></div>
+    <div class="fav reveal"><span class="fav-num">04</span><h3>Gouden ringetjes</h3><p>Een stapeltje van drie.</p></div>
+    <div class="fav reveal reveal-delay-1"><span class="fav-num">05</span><h3>Vanille kaarsen</h3><p>Mijn kamer ruikt als een bakkerij.</p></div>
+    <div class="fav reveal reveal-delay-2"><span class="fav-num">06</span><h3>Argan olie</h3><p>Marokkaans goud.</p></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner reveal">
+    <p class="eyebrow" style="color: rgba(255,255,255,.92);">love letters</p>
+    <h2>Eén keer per maand een liefdesbrief</h2>
+    <p>Outfit ideeën, matcha gedachten en kleine momentjes. Direct in je inbox.</p>
+    <form onsubmit="event.preventDefault(); alert('Yay! Je staat op de lijst ♡');">
+      <input type="email" placeholder="jouw@email.com" required />
+      <button type="submit">Aanmelden ✿</button>
+    </form>
   </div>
 </section>
 
 <!-- QUOTE -->
-<section class="quote">
+<section class="quote reveal">
   <p class="big">She wore softness like it was a personality, and somehow, it was.</p>
   <p class="by">uit mijn notitieboekje ♡</p>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
-  <div class="contact-card">
+  <div class="contact-card reveal">
     <p class="eyebrow">laten we kletsen</p>
     <h2>Stuur me een lief berichtje</h2>
     <p>Vragen, samenwerken of gewoon een hallo? Altijd leuk om iets in mijn inbox te krijgen.</p>
@@ -1009,7 +1541,7 @@
 <footer>© <span id="year"></span> Rodyna Lamrini ✿ Made with matcha &amp; love ⵣ</footer>
 
 <!-- ============================================
-     CHATBOT (sticky bottom right)
+     CHATBOT
      ============================================ -->
 <button class="chat-fab" id="fab" aria-label="Chat met Rodyna">
   <span class="icon">
@@ -1031,10 +1563,11 @@
   </div>
   <div class="chat-body" id="msgs"></div>
   <div class="chat-quick" id="chips">
-    <button data-q="Wat draag je vandaag?">Outfit</button>
+    <button data-q="wat moet ik aandoen">Outfit advies</button>
     <button data-q="vertel over matcha">Matcha</button>
     <button data-q="vertel over je amazigh roots">Roots</button>
     <button data-q="ben je beschikbaar voor samenwerking">Samenwerken</button>
+    <button data-q="hoe style ik een hijab">Hijab tips</button>
   </div>
   <form class="chat-input" id="chatForm">
     <input type="text" id="chatInput" placeholder="Schrijf iets liefs..." autocomplete="off" />
@@ -1069,7 +1602,30 @@
     });
   });
 
+  // ── REVEAL ON SCROLL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in-view');
+        observer.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => observer.observe(el));
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(it => it.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ============================================
   // CHATBOT
+  // ============================================
   const fab = document.getElementById('fab');
   const win = document.getElementById('win');
   const msgs = document.getElementById('msgs');
@@ -1078,12 +1634,12 @@
   const inp = document.getElementById('chatInput');
   const closeBtn = document.getElementById('closeBtn');
   let started = false;
+  let context = null; // for outfit follow-up
 
-  // pick random from array
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
   // WhatsApp config
-  const WA_NUMBER = '31687574754'; // +31 6 87574754
+  const WA_NUMBER = '31687574754';
   const WA_TEXT = encodeURIComponent('Hi Rodyna, ik wil graag samenwerken ♡');
   const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`;
 
@@ -1115,10 +1671,7 @@
     msgs.appendChild(t);
     msgs.scrollTop = msgs.scrollHeight;
   }
-  function untyping() {
-    const t = document.getElementById('typing');
-    if (t) t.remove();
-  }
+  function untyping() { const t = document.getElementById('typing'); if (t) t.remove(); }
   function bot(text, ms, opts) {
     return new Promise(r => {
       typing();
@@ -1130,12 +1683,99 @@
     started = true;
     await bot('Hii lieverd ♡', 500);
     await bot('Ik ben Rodyna ✿ leuk dat je langskomt!', 700);
-    await bot('Vraag me gerust iets over mode, matcha, mijn Amazigh roots of een samenwerking ♡', 900);
+    await bot('Vraag me iets over outfits, matcha, mijn Amazigh roots of een samenwerking ♡', 900);
   }
 
-  // ── chatbot brain ──
+  // ── outfit advice mini state machine ──
+  function outfitForOccasion(occ) {
+    const looks = {
+      school: [
+        'Voor school zou ik gaan voor een lange beige rok, witte oversized blouse en een crème hijab ✿',
+        'Daarbij een kleine schoudertas in cocoa of cream en sneakers in een neutrale kleur.',
+        'Comfortabel, modest en je voelt je instant put together ♡'
+      ],
+      werk: [
+        'Voor werk: zwarte wijde pantalon, beige top en een mocha hijab. Klassiek en strak.',
+        'Voeg een gouden horloge toe en een leren tas in cognac of zwart.',
+        'Tijdloos en altijd goed ✿'
+      ],
+      feest: [
+        'Voor een feest: een satijnen abaya in champagne of dusty rose ♡',
+        'Statement gouden oorbellen, een clutch en heels of mooie mules.',
+        'Mascara, een lichte highlighter en lipgloss. Klaar om te shinen ✿'
+      ],
+      bruiloft: [
+        'Voor een bruiloft: een geborduurde kaftan in beige, champagne of poederroze ✿',
+        'Combineer met gouden sieraden, een satijnen hijab en heels.',
+        'Vergeet de henna niet ♡'
+      ],
+      date: [
+        'Voor een date: een lange wijde jurk in cream of dusty pink, oversized cardigan eroverheen ♡',
+        'Een dunne goudkleurige ketting, parfum met vanille en lipgloss met een zachte pink tint.',
+        'Soft, romantisch en zo jij ✿'
+      ],
+      casual: [
+        'Casual outfit: een wijde jeans, witte tee, lange beige cardigan en een neutrale hijab ✿',
+        'Sneakers en een mini quilted bag.',
+        'Effortless en altijd cute ♡'
+      ],
+      chill: [
+        'Voor een chille dag thuis: oversized cream hoodie, joggers in mocha en een zachte hijab ♡',
+        'Wollen sokjes, matcha in de hand en een goed boek.',
+        'Cozy core ✿'
+      ],
+      sport: [
+        'Voor sport: zwarte wijde sportbroek, lange sport top en een sport hijab in mocha of zwart ✿',
+        'Witte sneakers en een waterfles altijd mee.',
+        'Modest blijven en toch lekker bewegen ♡'
+      ],
+      eid: [
+        'Voor Eid: ga all‑in met een geborduurde kaftan of een satijnen abaya ✿',
+        'Henna op je handen, gouden sieraden en een mooie satijnen hijab in dezelfde kleurfamilie.',
+        'Eid mubarak alvast ♡'
+      ]
+    };
+    return looks[occ] || null;
+  }
+
+  function detectOccasion(k) {
+    if (/(school|college|uni|hbo|universiteit|les)/.test(k)) return 'school';
+    if (/(werk|kantoor|business meeting)/.test(k)) return 'werk';
+    if (/(feest|feestje|party|verjaardag)/.test(k)) return 'feest';
+    if (/(bruiloft|trouw|verloving)/.test(k)) return 'bruiloft';
+    if (/(date|romantisch|afspraakje)/.test(k)) return 'date';
+    if (/(casual|dagelijks|alledaags|relax)/.test(k)) return 'casual';
+    if (/(chill|thuis|home|cozy|cosy)/.test(k)) return 'chill';
+    if (/(sport|gym|workout|fitness|hardlopen)/.test(k)) return 'sport';
+    if (/(eid|feestdag|ramadan)/.test(k)) return 'eid';
+    return null;
+  }
+
   function reply(q) {
     const k = q.toLowerCase().trim();
+
+    // follow-up: if context is awaiting occasion
+    if (context === 'awaiting-occasion') {
+      const occ = detectOccasion(k);
+      if (occ) {
+        context = null;
+        return outfitForOccasion(occ);
+      }
+      return ['Hmm zeg me of het voor school, werk, een feest, bruiloft, date, casual, chill thuis, sport of Eid is ♡'];
+    }
+
+    // outfit advice trigger
+    if (/(wat moet ik aan|wat draag ik|outfit advies|outfit tip|geef.*outfit|help.*outfit|stijl.*advies|wat aandoen|aanbevel|aanbevelen|wat aantrekken|kleed|kledingadvies|wat draag je vandaag)/.test(k)) {
+      context = 'awaiting-occasion';
+      return [
+        'Aaah leuk! ✿',
+        'Voor welke gelegenheid? Ik heb ideeën voor school, werk, een feest, bruiloft, date, casual, chill thuis, sport of Eid ♡'
+      ];
+    }
+
+    // direct occasion mentions (skip ask)
+    const direct = detectOccasion(k);
+    if (direct) return outfitForOccasion(direct);
 
     // greetings
     if (/^(hi+|hoi|hey+|halo|hallo|hee|salam|azul|yo)\b/.test(k))
@@ -1147,22 +1787,25 @@
       return [pick(['Met mij gaat het top ♡', 'Heel goed eerlijk gezegd ✿', 'Heel chill, met matcha in de hand ♡']),
               pick(['En met jou?', 'Hoe is jouw dag tot nu toe?'])];
 
-    // matcha + havermelk + aardbei
+    // matcha
     if (/(matcha|drink|drinken|koffie|thee|haver|aardbei|smoothie)/.test(k))
       return [pick(['Aaah matcha! ✿', 'Yes mijn favoriet ♡']),
               'Matcha met havermelk en aardbei is mijn ochtendritueel. Romig, lichtzoet en zo mooi roze en groen in een glas.',
               pick(['Drink jij ook matcha?', 'Heb jij favoriete drankjes?'])];
 
-    // amazigh / roots / morocco
+    // amazigh / roots
     if (/(amazigh|berber|berbers|marokk|marokko|roots|afkomst|land|tifinagh|yaz)/.test(k))
       return ['Mijn familie komt uit Marokko ⵣ',
               'Mijn wortels zijn Amazigh (Berbers). De yaz draag ik met trots.',
               pick(['Tanmirt voor het vragen ♡', 'Azul fellawen ✿'])];
 
-    // outfit / abaya / hijab
-    if (/(outfit|kleren|kleding|kleed|draag|abaya|hijab|jilbab|jurk|broek|jeans|hoodie)/.test(k))
-      return [pick(['Vandaag een cream hoodie met een mocha hijab ✿', 'Vandaag mijn lange beige jurk met witte blouse eronder ♡', 'Een zwarte abaya met jeans onderin en cream Chanel‑tas, mijn favoriete combo ♡']),
-              pick(['Wat trek jij vandaag aan?', 'Waar ben je naar op zoek qua stijl?', 'Wil je outfit tips?'])];
+    // hijab tips
+    if (/(hijab.*tip|hoe.*style|hoe.*draag|hoe.*hijab|sjaal)/.test(k))
+      return [
+        'Voor een goede hijab look: kies eerst voor een undercap die niet schuift ✿',
+        'Wikkel hem rustig om je hoofd, één laag voor en de rest losjes om je nek.',
+        'Speld vast met kleine magneetjes, geen grote spelden. Cleaner finish ♡'
+      ];
 
     // colors
     if (/(kleur|kleuren|favoriete kleur|lievelingskleur)/.test(k))
@@ -1170,9 +1813,8 @@
               'Alles wat warm en aards voelt.'];
 
     // perfume
-    if (/(parfum|geur|ruik|smell|cologne)/.test(k))
-      return ['Vanille, sandelhout en een vleugje rozen ♡',
-              'Zacht en niet te zoet. Wat draag jij?'];
+    if (/(parfum|geur|ruik)/.test(k))
+      return ['Vanille, sandelhout en een vleugje rozen ♡', 'Zacht en niet te zoet. Wat draag jij?'];
 
     // books / films
     if (/(boek|lezen|film|serie|netflix|kijk)/.test(k))
@@ -1181,35 +1823,31 @@
 
     // bags
     if (/(bag|tas|tasje|chanel|gucci|dior|lv|louis vuitton)/.test(k))
-      return ['Quilted bags zijn mijn zwakte ♡',
-              'Cream, beige of zwart, ik blijf ze stiekem verzamelen.'];
+      return ['Quilted bags zijn mijn zwakte ♡', 'Cream, beige of zwart, ik blijf ze stiekem verzamelen.'];
 
     // jewelry
     if (/(sieraad|sieraden|ring|ringen|gouden|goud|ketting|oorbel)/.test(k))
-      return ['Gouden ringetjes, een stapeltje van drie ♡',
-              'En altijd mijn rode draadje om mijn pols ✿'];
+      return ['Gouden ringetjes, een stapeltje van drie ♡', 'En altijd mijn rode draadje om mijn pols ✿'];
 
     // food
     if (/(eten|food|recept|kook|tagine|couscous|harira|baghrir|msemen)/.test(k))
       return [pick(['Ooh ik ben gek op tagine ♡', 'Couscous op vrijdag is heilig ✿', 'Marokkaans eten, niets boven dat']),
               'Wat is jouw favoriet?'];
 
-    // weather / day
+    // weather
     if (/(weer|zon|regen|koud|warm|sneeuw)/.test(k))
       return [pick(['Hoop dat de zon vandaag schijnt waar jij bent ♡', 'Ik hou van zonnige dagen ✿']),
               'Perfect voor een lange wandeling.'];
 
-    // age / where from / wie ben je
-    if (/(hoe oud|leeftijd|jaar|wie ben|naam|waar woon|stad|land)/.test(k))
-      return ['Ik ben Rodyna Lamrini ♡',
-              'Marokkaans Amazigh ⵣ uit Nederland. En jij?'];
+    // who / where
+    if (/(hoe oud|leeftijd|jaar|wie ben|naam|waar woon|stad)/.test(k))
+      return ['Ik ben Rodyna Lamrini ♡', 'Marokkaans Amazigh ⵣ uit Nederland. En jij?'];
 
     // socials
     if (/(insta|instagram|tiktok|social|snapchat|pinterest|youtube)/.test(k))
-      return ['Volg me lekker via de social links onderaan de site ♡',
-              'Daar deel ik m\'n outfits en daily life ✿'];
+      return ['Volg me lekker via de social links onderaan de site ♡', 'Daar deel ik m\'n outfits en daily life ✿'];
 
-    // samenwerken / business → WhatsApp redirect
+    // samenwerken → WhatsApp
     if (/(samenwerk|collab|business|merk|brand|sponsor|advertentie|reclame|werk samen|werken samen|partner)/.test(k))
       return [
         { text: 'Aaah leuk dat je wil samenwerken ♡' },
@@ -1217,7 +1855,7 @@
         { text: 'Klik hieronder dan stuur je me direct een berichtje ✿', whatsapp: true }
       ];
 
-    // contact / phone / email
+    // contact / phone
     if (/(contact|nummer|telefoon|whats?app|wa\b|email|mail|bereik)/.test(k))
       return [
         { text: 'Je kan me het makkelijkst bereiken via WhatsApp ♡' },
@@ -1229,14 +1867,14 @@
       return [pick(['Aaah graag gedaan ♡', 'Geen dank lieverd ✿', 'Tanmirt aan jou ♡'])];
 
     // bye
-    if (/(doei|bye|tot|later|ciao|see you|tschuss|salam aleikum|tot ziens)/.test(k))
+    if (/(doei|bye|tot|later|ciao|see you)/.test(k))
       return [pick(['Doei lieverd ♡', 'Tot snel ✿', 'Take care ♡'])];
 
     // compliments
     if (/(mooi|prachtig|knap|leuk|cute|lief|aardig|love)/.test(k))
       return [pick(['Aaah dat is lief van je ♡', 'Stooop je maakt me blij ✿', 'Jij bent zelf prachtig ♡'])];
 
-    // questions about me
+    // about
     if (/(wie|waarom|hoezo|vertel|over jou|over je)/.test(k))
       return ['Ik ben een meisje met een hoofd vol zachte gedachten ♡',
               'Mode, matcha, mijn Amazigh roots en kleine geluksmomentjes. Dat is mijn wereld ✿'];
@@ -1244,7 +1882,7 @@
     // fallback
     return [
       pick(['Hmm dat snap ik niet helemaal ♡', 'Aww sorry, mijn antwoorden zijn nog beperkt ✿']),
-      'Probeer eens iets over matcha, outfits, mijn Amazigh roots, of een samenwerking ♡'
+      'Probeer eens "outfit advies", iets over matcha, mijn roots of een samenwerking ♡'
     ];
   }
 
@@ -1254,9 +1892,9 @@
     const responses = reply(text);
     for (const r of responses) {
       if (typeof r === 'string') {
-        await bot(r, 550 + Math.random() * 500);
+        await bot(r, 550 + Math.random() * 450);
       } else {
-        await bot(r.text, 550 + Math.random() * 500, r);
+        await bot(r.text, 550 + Math.random() * 450, r);
       }
     }
   }
@@ -1266,10 +1904,7 @@
     win.classList.toggle('open', open);
     fab.classList.toggle('open', open);
     win.setAttribute('aria-hidden', open ? 'false' : 'true');
-    if (open) {
-      setTimeout(() => inp.focus(), 250);
-      welcome();
-    }
+    if (open) { setTimeout(() => inp.focus(), 250); welcome(); }
   });
   closeBtn.addEventListener('click', () => {
     win.classList.remove('open');
